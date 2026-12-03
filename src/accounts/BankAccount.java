@@ -2,13 +2,8 @@ package accounts;
 
 // 2010
 
-import notifier.ConsoleNotifierService;
 import currency.Currency;
-import notifier.EmailNotifierService;
-import notifier.NotifierService;
 import person.AccountOwner;
-
-import java.util.UUID;
 
 // 2102405518
 public abstract class BankAccount {
@@ -22,8 +17,6 @@ public abstract class BankAccount {
     private double balance;
 
     private Currency currency = Currency.CZK;
-
-    private NotifierService notifierService = new ConsoleNotifierService();
 
     public BankAccount(AccountOwner accountOwner) {
         this.accountOwner = accountOwner;

@@ -2,6 +2,7 @@ package transfer;
 
 import accounts.BankAccount;
 import accounts.BusinessAccount;
+import com.google.inject.Inject;
 import currency.CurrencyConverterService;
 import transfer.services.TransferLoggerService;
 import transfer.services.WithdrawLimitService;
@@ -10,17 +11,14 @@ public class TransferTransferService {
 
     private static final double BUSINESS_ACCOUNT_TRANSFER_FEE = 0.003;
 
-    private final TransferLoggerService transferLoggerService;
-    private final WithdrawLimitService withdrawLimitService;
-    private final CurrencyConverterService currencyConverterService;
+    @Inject
+    private TransferLoggerService transferLoggerService;
 
-    public TransferTransferService(TransferLoggerService transferLoggerService,
-                                   WithdrawLimitService withdrawLimitService,
-                                   CurrencyConverterService currencyConverterService) {
-        this.transferLoggerService = transferLoggerService;
-        this.withdrawLimitService = withdrawLimitService;
-        this.currencyConverterService = currencyConverterService;
-    }
+    @Inject
+    private WithdrawLimitService withdrawLimitService;
+
+    @Inject
+    private CurrencyConverterService currencyConverterService;
 
     public void transfer(BankAccount accWithdraw, BankAccount accDeposit, double amount) {
         if (accWithdraw == null || accDeposit == null) {

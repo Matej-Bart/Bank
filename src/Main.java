@@ -1,15 +1,14 @@
-import di.Container;
-import di.ContainerFactory;
+import com.google.inject.Guice;
+import com.google.inject.Injector;
+import di.BankModule;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        ContainerFactory containerFactory = new ContainerFactory();
-        Container container = containerFactory.createContainer();
-
-        App app = new App();
-        app.run(container);
+        Injector injector = Guice.createInjector(new BankModule());
+        App app = injector.getInstance(App.class);
+        app.run();
 
     }
 }

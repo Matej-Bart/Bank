@@ -2,6 +2,7 @@ package transfer;
 
 import accounts.BankAccount;
 import accounts.BusinessAccount;
+import com.google.inject.Inject;
 import transfer.services.TransferLoggerService;
 import transfer.services.WithdrawLimitService;
 
@@ -9,14 +10,11 @@ public class WithdrawTransferService {
 
     private static final double BUSINESS_ACCOUNT_SERVICE_FEE = 0.01;
 
-    private final TransferLoggerService transferLoggerService;
-    private final WithdrawLimitService withdrawLimitService;
+    @Inject
+    private TransferLoggerService transferLoggerService;
 
-    public WithdrawTransferService(TransferLoggerService transferLoggerService,
-                                   WithdrawLimitService withdrawLimitService) {
-        this.transferLoggerService = transferLoggerService;
-        this.withdrawLimitService = withdrawLimitService;
-    }
+    @Inject
+    private WithdrawLimitService withdrawLimitService;
 
     public void withdraw(BankAccount account, double amount) {
         double newBalance = account.getBalance() - amount;

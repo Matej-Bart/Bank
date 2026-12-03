@@ -17,7 +17,7 @@ public class MoneyFormatterService {
     public String format(double amount, Currency currency) {
         Currency target = conversionCurrency;
         if (currency == conversionCurrency) {
-            target = Currency.CZK; // účet už je v převodní měně, ukážeme CZK
+            target = Currency.CZK;
         }
 
         double converted = currencyConverterService.convert(amount, currency, target);

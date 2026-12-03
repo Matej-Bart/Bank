@@ -1,21 +1,20 @@
 package person.services;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import person.AccountOwner;
 import person.factories.AccountOwnerFactory;
 
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
-
+@Singleton
 public class AccountOwnerService {
 
     List<AccountOwner> accountOwners = new LinkedList<>();
 
-    AccountOwnerFactory accountOwnerFactory; // new AccountOwnerFactory()
-
-    public AccountOwnerService(AccountOwnerFactory accountOwnerFactory) {
-        this.accountOwnerFactory = accountOwnerFactory;
-    }
+    @Inject
+    private AccountOwnerFactory accountOwnerFactory;
 
     public AccountOwner createAccountOwner(String name, String lastName)
     {

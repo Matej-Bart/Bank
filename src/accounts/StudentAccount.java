@@ -2,7 +2,7 @@ package accounts;
 
 import person.AccountOwner;
 
-public class StudentAccount extends BankAccount{
+public class StudentAccount extends BankAccount {
 
     private String schoolName;
 

@@ -1,6 +1,8 @@
 package transfer.services;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import transaction.Transaction;
 import transaction.TransactionFactory;
 import transaction.TransactionType;
@@ -8,15 +10,13 @@ import transaction.TransactionType;
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class TransferLoggerService {
 
     private final List<Transaction> transactions = new ArrayList<>();
 
-    private final TransactionFactory transactionFactory;
-
-    public TransferLoggerService(TransactionFactory transactionFactory) {
-        this.transactionFactory = transactionFactory;
-    }
+    @Inject
+    private TransactionFactory transactionFactory;
 
     public void logTransfer(BankAccount from, BankAccount to, double amount, double fee) {
         log(transactionFactory.createTransactionHistory(
