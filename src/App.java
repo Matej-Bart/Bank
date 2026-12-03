@@ -1,9 +1,11 @@
 import accounts.BankAccount;
-import accounts.InterestPoint;
 import accounts.StudentAccount;
 import accounts.serialization.BankAccountGsonSerializer;
 import accounts.serialization.BankAccountXmlSerializer;
+import accounts.services.BankAccountService;
 import accounts.services.IBankAccountService;
+import com.coreoz.wisp.Scheduler;
+import com.coreoz.wisp.schedule.Schedules;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 import currency.Currency;
@@ -14,10 +16,14 @@ import person.services.AccountOwnerService;
 import transfer.DepositTransferService;
 import transfer.TransferTransferService;
 import transfer.WithdrawTransferService;
+import transfer.services.IntrestsService;
 import transfer.services.TransferLoggerService;
 
-public class App {
+import java.time.Duration;
 
+public class App {
+    @Inject
+    private IntrestsService intrestsService;
     @Inject
     private AccountOwnerService accountOwnerService;
 
@@ -95,12 +101,6 @@ public class App {
 
 
         for (BankAccount account: bankAccountService.getBankAccounts()){
-            if (account instanceof InterestPoint) {
-                ((InterestPoint)account).calculateInterest();
-            }
-        }
-
-        for (BankAccount account: bankAccountService.getBankAccounts()){
 
             if (account instanceof StudentAccount) {
                 StudentAccount stdAccount = (StudentAccount) account;
@@ -160,6 +160,32 @@ public class App {
 
         System.out.println("TRANSACTIONS");
         System.out.println(transferLoggerService.getAllTransactions());
+        /*while(true){
+            intrestsService.addIntrest();
+            printBalance(savingAccount);
+            try {
+                Thread.sleep(60_000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }*/
+        Scheduler scheduler = new Scheduler();
+
+        scheduler.schedule(
+                "Saving account interest",
+                () -> {
+                    intrestsService.addInterest();
+
+                    notifierService.notify("Úrok byl připsán na účet.");
+
+                    printBalance(savingAccount);
+                },
+                Schedules.afterInitialDelay(
+                        Schedules.fixedDelaySchedule(Duration.ofSeconds(60)),
+                        Duration.ZERO
+                )
+        );
     }
 
     private void printBalance(BankAccount bankAccount) {
